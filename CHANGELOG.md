@@ -6,6 +6,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.3.0.0] — 2026-12-17
+
+### Added
+
+- `DiagramSeriesEFCoreModel` now exposes a `Color` property, the series color
+  as a hex string (`#RRGGBB`).
+
+### Changed
+
+- **Breaking:** the `DiagramSeriesEFCoreModel` constructor takes a new last
+  `color` parameter; the previous four-parameter constructor is removed.
+- **Breaking:** updated the `Pure.Diagram.RichRelationalModel.Abstractions`
+  dependency to `0.1.0-preview.2.0.0`, whose series interfaces now require a
+  `Color` member.
+
 ## [0.1.0-preview.2.1.0] — 2026-11-11
 
 ### Added
