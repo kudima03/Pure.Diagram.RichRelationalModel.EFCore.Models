@@ -19,7 +19,7 @@ Each model exposes both a strongly-typed navigation property that EF Core can bi
 |---|---|---|
 | `DiagramEFCoreModel` | `IDiagramRichRelationalModel` | `Id`, `Title`, `Description`, `TypeId`, `TypeNavigation`/`Type`, `SeriesNavigation`/`Series` |
 | `DiagramTypeEFCoreModel` | `IDiagramTypeRichRelationalModel` | `Id`, `Name` |
-| `DiagramSeriesEFCoreModel` | `IDiagramSeriesRichRelationalModel` | `Id`, `DiagramId`, `Label`, `Source` |
+| `DiagramSeriesEFCoreModel` | `IDiagramSeriesRichRelationalModel` | `Id`, `DiagramId`, `Label`, `Source`, `Color` (hex `#RRGGBB`) |
 
 ## Design Principles
 
