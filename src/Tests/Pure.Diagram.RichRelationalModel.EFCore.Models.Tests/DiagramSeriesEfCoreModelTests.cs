@@ -14,12 +14,14 @@ public sealed class DiagramSeriesEfCoreModelTests
         IString label = new String("Label");
         IString source = new String("Source");
         IGuid diagramId = new Guid(System.Guid.NewGuid());
+        IString color = new String("#1F77B4");
 
         DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
             id,
             label,
             source,
-            diagramId
+            diagramId,
+            color
         );
 
         Assert.Equal(id.GuidValue, model.Id.GuidValue);
@@ -32,12 +34,14 @@ public sealed class DiagramSeriesEfCoreModelTests
         IString label = new String("Label");
         IString source = new String("Source");
         IGuid diagramId = new Guid(System.Guid.NewGuid());
+        IString color = new String("#1F77B4");
 
         DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
             id,
             label,
             source,
-            diagramId
+            diagramId,
+            color
         );
 
         Assert.Equal(label.TextValue, model.Label.TextValue);
@@ -50,15 +54,37 @@ public sealed class DiagramSeriesEfCoreModelTests
         IString label = new String("Label");
         IString source = new String("Source");
         IGuid diagramId = new Guid(System.Guid.NewGuid());
+        IString color = new String("#1F77B4");
 
         DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
             id,
             label,
             source,
-            diagramId
+            diagramId,
+            color
         );
 
         Assert.Equal(source.TextValue, model.Source.TextValue);
+    }
+
+    [Fact]
+    public void ConstructorSetsColor()
+    {
+        IGuid id = new Guid(System.Guid.NewGuid());
+        IString label = new String("Label");
+        IString source = new String("Source");
+        IGuid diagramId = new Guid(System.Guid.NewGuid());
+        IString color = new String("#1F77B4");
+
+        DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
+            id,
+            label,
+            source,
+            diagramId,
+            color
+        );
+
+        Assert.Equal(color.TextValue, model.Color.TextValue);
     }
 
     [Fact]
@@ -68,12 +94,14 @@ public sealed class DiagramSeriesEfCoreModelTests
         IString label = new String("Label");
         IString source = new String("Source");
         IGuid diagramId = new Guid(System.Guid.NewGuid());
+        IString color = new String("#1F77B4");
 
         DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
             id,
             label,
             source,
-            diagramId
+            diagramId,
+            color
         );
 
         Assert.Equal(diagramId.GuidValue, model.DiagramId.GuidValue);
