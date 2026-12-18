@@ -251,4 +251,62 @@ public sealed class DiagramEFCoreModelTests
 
         Assert.Empty(model.Series);
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        DiagramEFCoreModel model = new DiagramEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid()
+        );
+        DiagramEFCoreModel other = new DiagramEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(other));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        DiagramEFCoreModel model = new DiagramEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        DiagramEFCoreModel model = new DiagramEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        DiagramEFCoreModel model = new DiagramEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
+    }
 }

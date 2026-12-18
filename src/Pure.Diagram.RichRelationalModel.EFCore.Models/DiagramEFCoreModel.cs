@@ -42,4 +42,19 @@ public sealed record DiagramEFCoreModel : IDiagramRichRelationalModel
     public IEnumerable<IDiagramSeries> Series => SeriesNavigation;
 
     public ICollection<DiagramSeriesEFCoreModel> SeriesNavigation { get; }
+
+    public bool Equals(DiagramEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

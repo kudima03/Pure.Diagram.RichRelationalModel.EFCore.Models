@@ -30,4 +30,19 @@ public sealed record DiagramSeriesEFCoreModel : IDiagramSeriesRichRelationalMode
     public IString Color { get; }
 
     public IGuid DiagramId { get; }
+
+    public bool Equals(DiagramSeriesEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

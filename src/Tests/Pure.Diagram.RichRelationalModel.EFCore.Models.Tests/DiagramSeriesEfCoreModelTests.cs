@@ -106,4 +106,67 @@ public sealed class DiagramSeriesEfCoreModelTests
 
         Assert.Equal(diagramId.GuidValue, model.DiagramId.GuidValue);
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid(),
+            new PlainString()
+        );
+        DiagramSeriesEFCoreModel other = new DiagramSeriesEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(other));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        DiagramSeriesEFCoreModel model = new DiagramSeriesEFCoreModel(
+            new PlainGuid(),
+            new PlainString(),
+            new PlainString(),
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
+    }
 }

@@ -15,4 +15,19 @@ public sealed record DiagramTypeEFCoreModel : IDiagramTypeRichRelationalModel
     public IGuid Id { get; }
 
     public IString Name { get; }
+
+    public bool Equals(DiagramTypeEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

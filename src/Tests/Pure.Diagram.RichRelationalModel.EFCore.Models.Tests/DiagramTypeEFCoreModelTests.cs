@@ -28,4 +28,52 @@ public sealed class DiagramTypeEFCoreModelTests
 
         Assert.Equal(name.TextValue, model.Name.TextValue);
     }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        DiagramTypeEFCoreModel model = new DiagramTypeEFCoreModel(
+            new PlainGuid(),
+            new PlainString()
+        );
+        DiagramTypeEFCoreModel other = new DiagramTypeEFCoreModel(
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(other));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        DiagramTypeEFCoreModel model = new DiagramTypeEFCoreModel(
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        DiagramTypeEFCoreModel model = new DiagramTypeEFCoreModel(
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        DiagramTypeEFCoreModel model = new DiagramTypeEFCoreModel(
+            new PlainGuid(),
+            new PlainString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
+    }
 }
