@@ -21,6 +21,24 @@ Each model exposes both a strongly-typed navigation property that EF Core can bi
 | `DiagramTypeEFCoreModel` | `IDiagramTypeRichRelationalModel` | `Id`, `Name` |
 | `DiagramSeriesEFCoreModel` | `IDiagramSeriesRichRelationalModel` | `Id`, `DiagramId`, `Label`, `Source`, `Color` (hex `#RRGGBB`) |
 
+## Comparing Models
+
+Models are not compared by value: `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every model, like the types in [`Pure.Primitives`](https://github.com/kudima03/Pure.Primitives). Compare the `Id` values instead:
+
+```csharp
+bool same = first.Id.GuidValue == second.Id.GuidValue;
+bool contains = diagrams.Any(x => x.Id.GuidValue == id.GuidValue);
+Dictionary<Guid, DiagramEFCoreModel> byId = diagrams.ToDictionary(x => x.Id.GuidValue);
+```
+
+These throw as well, because they call `Equals` or `GetHashCode`:
+
+- `==` and `!=` between two different models, and `x == null` on a non-null model; use `x is null`.
+- `List<T>.Contains`, `IndexOf` and `Remove`, and LINQ operators such as `Distinct`.
+- `HashSet<T>` of models and dictionaries keyed by a model, so pass a `List<T>` as `SeriesNavigation`, not a `HashSet<T>`.
+
+EF Core does not need these methods to track, save or load the models: it identifies them by key and compares property values with the configured value comparers.
+
 ## Design Principles
 
 - **Immutable** — all properties are get-only; values are set via constructor only.
